@@ -1,0 +1,88 @@
+{% extends 'base.html' %}
+{% block title %}Student Records — Student Management System{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <p class="eyebrow">Enrollment Register</p>
+    <h1>Student Records</h1>
+  </div>
+</div>
+
+<div class="stats-row">
+  <div class="stat-cell">
+    <span class="stat-number">{{ stats.total }}</span>
+    <span class="stat-label">Total Students</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-number">{{ stats.year1 }}</span>
+    <span class="stat-label">1st Year</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-number">{{ stats.year2 }}</span>
+    <span class="stat-label">2nd Year</span>
+  </div>
+  <div class="stat-cell">
+    <span class="stat-number">{{ stats.senior }}</span>
+    <span class="stat-label">3rd &amp; 4th Year</span>
+  </div>
+</div>
+
+<form class="toolbar" method="get" action="{{ url_for('index') }}">
+  <input type="text" name="search" placeholder="Search by name, roll no, or email..." value="{{ search }}">
+  <select name="year" onchange="this.form.submit()">
+    <option value="">All years</option>
+    <option value="1" {% if year == '1' %}selected{% endif %}>1st Year</option>
+    <option value="2" {% if year == '2' %}selected{% endif %}>2nd Year</option>
+    <option value="3" {% if year == '3' %}selected{% endif %}>3rd Year</option>
+    <option value="4" {% if year == '4' %}selected{% endif %}>4th Year</option>
+  </select>
+  <button type="submit" class="btn btn-ghost">Filter</button>
+</form>
+
+{% if students %}
+<table class="ledger">
+  <thead>
+    <tr>
+      <th>Roll No.</th>
+      <th>Student</th>
+      <th>Course</th>
+      <th>Year</th>
+      <th>Enrolled</th>
+      <th></th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for student in students %}
+    <tr>
+      <td class="id-col">{{ student.roll_number }}</td>
+      <td class="name-col">
+        <strong>{{ student.full_name }}</strong>
+        <span>{{ student.email }}</span>
+      </td>
+      <td>{{ student.course }}</td>
+      <td><span class="stamp">{{ student.year_label }}</span></td>
+      <td>{{ student.enrollment_date.strftime('%d %b %Y') }}</td>
+      <td>
+        <div class="actions-col">
+          <a class="btn-text edit" href="{{ url_for('edit_student', student_id=student.id) }}">Edit</a>
+          <form method="post" action="{{ url_for('delete_student', student_id=student.id) }}"
+                onsubmit="return confirm('Remove {{ student.full_name }}\'s record? This can\'t be undone.');"
+                style="display:inline;">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <button type="submit" class="btn-text delete">Delete</button>
+          </form>
+        </div>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<div class="empty-state">
+  <strong>No student records yet</strong>
+  Add the first student to start the register.
+</div>
+{% endif %}
+
+{% endblock %}

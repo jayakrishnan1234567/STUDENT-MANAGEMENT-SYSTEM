@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Edit Student' if is_edit else 'New Student' }} — Student Management System{% endblock %}
+{% block content %}
+
+<div class="page-header">
+  <div>
+    <p class="eyebrow">{{ 'Edit Record' if is_edit else 'New Entry' }}</p>
+    <h1>{{ 'Update Student Record' if is_edit else 'New Student Record' }}</h1>
+  </div>
+</div>
+
+<form class="form-card" method="post" novalidate>
+  {{ form.hidden_tag() }}
+  <div class="form-grid">
+
+    <div class="field">
+      {{ form.roll_number.label }}
+      {{ form.roll_number(placeholder="e.g. STU2024001") }}
+      {% for error in form.roll_number.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </div>
+
+    <div class="field">
+      {{ form.first_name.label }}
+      {{ form.first_name() }}
+      {% for error in form.first_name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </div>
+
+    <div class="field">
+      {{ form.last_name.label }}
+      {{ form.last_name() }}
+      {% for error in form.last_name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </div>
+
+    <div class="field">
+      {{ form.email.label }}
+      {{ form.email() }}
+      {% for error in form.email.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </div>
+
+    <div class="field">
+      {{ form.phone.label }}
+      {{ form.phone() }}
+      {% for error in form.phone.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </div>
+
+    <div class="field">
+      {{ form.date_of_birth.label }}
+      {{ form.date_of_birth() }}
+      {% for error in form.date_of_birth.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </div>
+
+    <div class="field">
+      {{ form.gender.label }}
+      {{ form.gender() }}
+    </div>
+
+    <div class="field">
+      {{ form.course.label }}
+      {{ form.course(placeholder="e.g. B.Sc Computer Science") }}
+      {% for error in form.course.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </div>
+
+    <div class="field">
+      {{ form.year_of_study.label }}
+      {{ form.year_of_study() }}
+    </div>
+
+    <div class="field full">
+      {{ form.address.label }}
+      {{ form.address() }}
+      {% for error in form.address.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-primary">{{ 'Save Changes' if is_edit else 'Add Student' }}</button>
+      <a href="{{ url_for('index') }}" class="btn btn-ghost">Cancel</a>
+    </div>
+  </div>
+</form>
+
+{% endblock %}
